@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Spring Boot VIP 生成器</title>
+    <style>
+        body { font-family: '微软雅黑', sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; padding-top: 50px; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 400px; text-align: center; }
+        h1 { color: #333; }
+        input { padding: 10px; width: 70%; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 20px; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        #result { margin-top: 20px; padding: 15px; background-color: #e8f5e9; border-radius: 5px; display: none; text-align: left; }
+        .label { font-weight: bold; color: #555; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>👑 VIP 专属通道</h1>
+        <p>请输入您的姓名加入会员：</p>
+        
+        <input type="text" id="username" placeholder="例如：杨戬">
+        <br>
+        <button onclick="createVip()">立即生成 VIP 卡</button>
+
+        <div id="result">
+            <p><span class="label">会员 ID：</span> <span id="vipId"></span></p>
+            <p><span class="label">会员名称：</span> <span id="vipName"></span></p>
+            <p><span class="label">电子邮箱：</span> <span id="vipEmail"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // 这个函数会在点击按钮时触发
+        function createVip() {
+            // 1. 获取用户输入的名字
+            var name = document.getElementById("username").value;
+            if (!name) { alert("请输入名字！"); return; }
+
+            // 2. 向你的 Spring Boot 后台发请求！
+            // 相当于你在浏览器地址栏输入：http://localhost:8080/vip?name=xxx
+            fetch('http://localhost:8080/vip?name=' + name)
+                .then(response => response.json()) // 把后台返回的字符串变成 JSON 对象
+                .then(data => {
+                    // 3. 拿到数据，更新网页显示
+                    document.getElementById("vipId").innerText = data.id;
+                    document.getElementById("vipName").innerText = data.name;
+                    document.getElementById("vipEmail").innerText = data.email;
+                    
+                    // 让结果区域显示出来
+                    document.getElementById("result").style.display = 'block';
+                })
+                .catch(error => {
+                    alert("出错了！请检查后台是否启动。");
+                    console.error('Error:', error);
+                });
+        }
+    </script>
+</body>
+</html>
