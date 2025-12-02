@@ -11,7 +11,7 @@ public class UserService {
 
     public User getUserInfo(String name) {
         // 1. 创建用户对象
-        User user = new User(null, "尊贵的 VIP: " + name, 20, "vip@example.com");
+        User user = new User("尊贵的 VIP: " + name, 20, "vip@example.com");
         
         // 2. 【关键一步】写入数据库！
         // save 方法会返回保存后的对象（包含了数据库自动生成的 ID）
